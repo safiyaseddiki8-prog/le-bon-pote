@@ -647,7 +647,7 @@
       .panneau-liege { grid-template-columns: 1fr 1fr; padding: 22px 14px; gap: 20px 12px; }
     }
     @media (max-width: 440px) { .panneau-liege { grid-template-columns: 1fr; } }
-    @media (prefers-reduced-motion: reduce) { .p-corps, .p-ombre, .p-feuille, .p-bras, .bv-deco { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .p-corps, .p-ombre, .p-feuille, .p-bras, .bv-deco, .bv-point { animation: none !important; } }
 
     /* ---------- Analyse du CV mise en avant ---------- */
     .cv-promo { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; align-items: center; margin-top: 14px; padding: 30px 34px; border-radius: 32px; background: var(--violet-fonce); background-image: radial-gradient(rgba(255,255,255,.12) 1.4px, transparent 1.5px), linear-gradient(135deg, #6f45b0, #4b2d80); background-size: 18px 18px, auto; color: #fff; box-shadow: var(--ombre-forte); }
@@ -928,6 +928,39 @@
       .affichage { margin-top: 34px; }
       .panneau-liege { padding: 30px 18px 28px; gap: 26px 16px; }
       .carte-profil .cp-corps { padding: 0 24px 26px; }
+    }
+    /* Photo de profil dans le bandeau de bienvenue */
+    .bienvenue { grid-template-columns: 1fr auto; }
+    .bv-photo { position: relative; justify-self: end; align-self: center; margin: 0 64px 8px 0; width: 168px; height: 168px; padding: 0; border: 6px solid rgba(255,255,255,.9); border-radius: 50%; cursor: pointer; background: var(--bg, var(--lavande)); color: var(--fg, var(--violet-fonce)); font-family: var(--titres); font-weight: 700; font-size: 4.2rem; letter-spacing: -.04em; display: grid; place-items: center; box-shadow: 0 24px 48px -12px rgba(75,45,128,.28), 0 0 0 1px rgba(111,69,176,.08); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+    .bv-photo:hover { transform: translateY(-3px); box-shadow: 0 30px 56px -12px rgba(75,45,128,.34), 0 0 0 1px rgba(111,69,176,.12); }
+    .bv-photo:focus-visible { outline: 2px solid var(--violet); outline-offset: 6px; }
+    .bv-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .bv-photo .bv-crayon { position: absolute; right: 4px; bottom: 4px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--blanc); color: var(--violet-fonce); box-shadow: 0 6px 16px rgba(75,45,128,.22); transition: background .25s, color .25s; }
+    .bv-photo .bv-crayon svg { width: 18px; height: 18px; }
+    .bv-photo:hover .bv-crayon { background: var(--violet); color: #fff; }
+    .bv-photo.sans-photo .bv-crayon { background: var(--violet); color: #fff; }
+    .bienvenue .bv-deco { display: block; width: 46px; opacity: 1; filter: drop-shadow(0 8px 14px rgba(75,45,128,.12)); }
+    .bienvenue .bv-deco.d1 { right: 286px; top: 34px; width: 52px; animation-delay: 0s; }
+    .bienvenue .bv-deco.d2 { right: 44px; top: 30px; width: 48px; animation-delay: -1.5s; }
+    .bienvenue .bv-deco.d3 { right: 300px; bottom: 112px; width: 40px; animation-delay: -3s; }
+    .bienvenue .bv-deco.d4 { right: 28px; bottom: 120px; width: 50px; animation-delay: -4.5s; animation-duration: 7s; }
+    .bienvenue .bv-deco.d5 { right: 196px; top: 14px; width: 34px; animation-delay: -2.2s; animation-duration: 8s; }
+    .bv-point { position: absolute !important; border-radius: 50%; pointer-events: none; animation: flotteD 7s ease-in-out infinite; }
+    .bv-point.p1 { right: 250px; top: 150px; width: 10px; height: 10px; background: var(--violet); opacity: .55; animation-delay: -1s; }
+    .bv-point.p2 { right: 70px; top: 120px; width: 14px; height: 14px; background: var(--jaune); box-shadow: 0 0 0 3px #fff; animation-delay: -3.5s; }
+    .bv-point.p3 { right: 330px; top: 110px; width: 8px; height: 8px; background: #f19a7c; opacity: .7; animation-delay: -5s; }
+    @media (max-width: 1000px) { .bv-photo { width: 136px; height: 136px; font-size: 3.4rem; margin-right: 24px; }
+      .bienvenue .bv-deco.d1 { right: 200px; } .bienvenue .bv-deco.d3 { right: 210px; } .bienvenue .bv-deco.d5 { right: 140px; }
+      .bv-point.p1 { right: 180px; } .bv-point.p3 { right: 230px; } }
+    @media (max-width: 720px) {
+      .bienvenue { grid-template-columns: 1fr; }
+      .bv-photo { grid-row: 1; justify-self: start; width: 84px; height: 84px; font-size: 2.1rem; border-width: 4px; margin: 0 0 10px; box-shadow: 0 14px 28px -10px rgba(75,45,128,.3); }
+      .bv-photo .bv-crayon { width: 30px; height: 30px; right: -4px; bottom: -2px; }
+      .bv-photo .bv-crayon svg { width: 14px; height: 14px; }
+      .bienvenue .bv-deco.d3, .bienvenue .bv-deco.d4, .bienvenue .bv-deco.d5, .bv-point.p1, .bv-point.p3 { display: none; }
+      .bienvenue .bv-deco.d1 { display: block; right: 70px; top: 26px; width: 40px; }
+      .bienvenue .bv-deco.d2 { display: block; right: 20px; top: 76px; width: 36px; }
+      .bv-point.p2 { right: 130px; top: 70px; width: 10px; height: 10px; }
     }
 </style>
 </head>
@@ -1210,6 +1243,9 @@
           <span class="bv-deco d1 sticker" data-s="etoile" data-c="#eef07a" aria-hidden="true"></span>
           <span class="bv-deco d2 sticker" data-s="bulle" data-c="#ffffff" aria-hidden="true"></span>
           <span class="bv-deco d3 sticker" data-s="coeur" data-c="#f8dbe3" aria-hidden="true"></span>
+          <span class="bv-deco d4 sticker" data-s="appareil" data-c="#fde3d6" aria-hidden="true"></span>
+          <span class="bv-deco d5 sticker" data-s="livre" data-c="#d8ecfb" aria-hidden="true"></span>
+          <span class="bv-point p1" aria-hidden="true"></span><span class="bv-point p2" aria-hidden="true"></span><span class="bv-point p3" aria-hidden="true"></span>
           <div class="bv-texte">
             <p class="bv-date" id="bv-date"></p>
             <h1 id="bv-titre">Bonjour !</h1>
@@ -1224,6 +1260,7 @@
               <button type="button" class="btn clair sans" data-pv="cv">✨ Analyser mon CV</button>
             </div>
           </div>
+          <button type="button" class="bv-photo" id="bv-photo" data-pv="edit" aria-label="Modifier ma photo de profil"></button>
           <div class="bv-niveau" id="bv-niveau"></div>
         </section>
 
@@ -2363,6 +2400,15 @@
     const c = COULEURS[profil.couleur] || COULEURS.violet;
     if (photoOk(profil.photo)) $('mon-avatar').innerHTML = `<img src="${profil.photo}" alt="Mon profil">`; else $('mon-avatar').textContent = ((profil.pseudo || (moi && moi.email) || '?').trim()[0] || '?').toUpperCase();
     $('mon-avatar').style.background = c[0]; $('mon-avatar').style.color = c[1];
+    const bvp = $('bv-photo');
+    if (bvp) {
+      const aPhoto = photoOk(profil.photo);
+      bvp.style.setProperty('--bg', c[0]); bvp.style.setProperty('--fg', c[1]);
+      bvp.innerHTML = (aPhoto ? `<img src="${profil.photo}" alt="">` : esc(((profil.pseudo || (moi && moi.user_metadata && moi.user_metadata.prenom) || (moi && moi.email) || '?').trim()[0] || '?').toUpperCase()))
+        + `<span class="bv-crayon" aria-hidden="true">${aPhoto ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}</span>`;
+      bvp.classList.toggle('sans-photo', !aPhoto);
+      bvp.setAttribute('aria-label', aPhoto ? 'Modifier ma photo de profil' : 'Ajouter une photo de profil');
+    }
     majTodo();
   }
   const NIVEAUX = [[0, 'Nouvelle arrivée'], [40, 'Habitant·e'], [100, 'Voisin·e sympa'], [180, 'Pote de campus'], [280, 'Pote en or']];
