@@ -1795,7 +1795,7 @@
   /* ================= Toasts & confettis ================= */
   function toast(texte, s = 'etoile', c = '#eef07a') {
     const t = document.createElement('div'); t.className = 'toast';
-    t.innerHTML = `<span class="sticker">${sticker(s, c)}</span>${texte}`;
+    t.innerHTML = `<span class="sticker">${sticker(s, c)}</span>${String(texte ?? '').replace(/[&<>"']/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]))}`;
     document.getElementById('toasts').appendChild(t); setTimeout(() => t.remove(), 3500);
   }
   function confettis(e) {
