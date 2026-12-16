@@ -2048,6 +2048,9 @@
   /* ---------- Onglets ---------- */
   const segment = $('segment'), curseur = segment.querySelector('.curseur');
   const placerCurseur = () => { const a = segment.querySelector('.onglet.actif'); if (!a.offsetWidth) return; curseur.style.width = a.offsetWidth + 'px'; curseur.style.transform = 'translateX(' + (a.offsetLeft - 4) + 'px)'; };
+  /* la pastille blanche se recale dès qu'un onglet change de taille (police chargée, compteur de messages…) */
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => placerCurseur()); segment.querySelectorAll('.onglet').forEach((o) => ro.observe(o)); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placerCurseur);
   function ouvrirOnglet(nom) {
     segment.querySelectorAll('.onglet').forEach((x) => x.classList.toggle('actif', x.dataset.ecran === nom));
     document.querySelectorAll('.ecran').forEach((x) => x.classList.toggle('actif', x.id === nom));
