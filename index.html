@@ -1102,7 +1102,7 @@
         <p class="sous" id="sous-co">Connecte-toi avec ton e-mail étudiant.</p>
         <div class="bascule" id="bascule"><span class="curseur"></span><button class="actif">Connexion</button><button>Inscription</button></div>
         <form id="form-co" novalidate>
-        <label for="email">E-mail étudiant</label><input id="email" type="email" placeholder="prenom@ecole.fr" autocomplete="email">
+        <label for="email">E-mail étudiant</label><input id="email" type="email" placeholder="prenom.nom@mail-esp.com" autocomplete="email">
         <label for="mdp">Mot de passe</label>
         <div class="champ-mdp"><input id="mdp" type="password" placeholder="6 caractères minimum" autocomplete="current-password"><button type="button" id="voir-mdp">Afficher</button></div>
         <div id="champs-insc" hidden>
@@ -1176,7 +1176,7 @@
       </div>
       <div class="reveal d1">
         <div class="question ouverte"><button>C'est vraiment gratuit ?<span class="plus">+</span></button><div class="reponse"><div><p>L'appli est 100 % gratuite et n'encaisse jamais d'argent. Chaque annonce indique si le service est gratuit, à prix fixe ou à discuter, et vous vous arrangez entre vous.</p></div></div></div>
-        <div class="question"><button>Qui peut s'inscrire ?<span class="plus">+</span></button><div class="reponse"><div><p>Les étudiants de l'ESP, sur les 7 campus : Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille et Strasbourg. Le Bon Pote est un projet étudiant indépendant, ce n'est pas un service officiel de l'école.</p></div></div></div>
+        <div class="question"><button>Qui peut s'inscrire ?<span class="plus">+</span></button><div class="reponse"><div><p>Les étudiants de l'ESP, sur les 7 campus : Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille et Strasbourg. L'inscription se fait uniquement avec ton adresse d'école (@mail-esp.com ou @mail-esd.com). Le Bon Pote est un projet étudiant indépendant, ce n'est pas un service officiel de l'école.</p></div></div></div>
         <div class="question"><button>Qui peut voir mon numéro ?<span class="plus">+</span></button><div class="reponse"><div><p>Personne, tant que tu n'as pas accepté une demande de contact. Et seule la personne acceptée le voit.</p></div></div></div>
         <div class="question"><button>Que fait l'IA avec mon CV ?<span class="plus">+</span></button><div class="reponse"><div><p>Elle te propose tes compétences. Tu relis, tu corriges, et c'est toi qui valides.</p></div></div></div>
         <div class="question"><button>Que deviennent mes données ?<span class="plus">+</span></button><div class="reponse"><div><p>Elles servent uniquement au fonctionnement du site. Tu peux les télécharger ou supprimer ton compte quand tu veux, depuis ton profil. Tout est détaillé dans la politique de confidentialité, en bas de page.</p></div></div></div>
@@ -1504,7 +1504,7 @@
         <h2 id="titre-oubli">Mot de passe oublié ?</h2>
         <p class="sous">Pas de panique ! Entre ton e-mail étudiant et on t'envoie un lien pour en choisir un nouveau.</p>
         <label for="oubli-email">E-mail étudiant</label>
-        <input id="oubli-email" type="email" placeholder="prenom@ecole.fr" autocomplete="email">
+        <input id="oubli-email" type="email" placeholder="prenom.nom@mail-esp.com" autocomplete="email">
         <div style="margin-top:20px"><button type="submit" class="btn plein" id="btn-oubli"><span>Envoyer le lien</span> <span class="fleche"><svg><use href="#i-fleche"/></svg></span></button></div>
         <p class="msg-co" id="msg-oubli" role="status"></p>
         <button type="button" class="lien-oubli" id="oubli-retour" style="margin:6px auto 0">Retour à la connexion</button>
@@ -1905,19 +1905,21 @@
     bascule.querySelectorAll('button').forEach((x) => x.classList.remove('actif'));
     b.classList.add('actif'); bascule.classList.toggle('droite', i === 1); modeInscription = i === 1;
     $('titre-co').textContent = i ? 'Bienvenue, futur pote !' : 'Content de te revoir !';
-    $('sous-co').textContent = i ? 'Crée ton compte en 30 secondes.' : 'Connecte-toi avec ton e-mail étudiant.';
+    $('sous-co').textContent = i ? 'Crée ton compte avec ton adresse d\'école (@mail-esp.com ou @mail-esd.com).' : 'Connecte-toi avec ton e-mail étudiant.';
     $('txt-entrer').textContent = i ? 'Créer mon compte' : 'Se connecter';
     $('lien-oubli').hidden = i === 1; $('champs-insc').hidden = i !== 1;
     msgCo('');
   }));
   const msgCo = (t, type) => { const el = $('msg-co'); el.textContent = t; el.className = 'msg-co ' + (type || ''); };
   const BTN_ENTRER = $('btn-entrer').innerHTML;
+  const EMAIL_ESP = /@(mail-esp\.com|mail-esd\.com)$/i; /* aussi vérifié par la base de données */
   async function entrer(e) {
     e.preventDefault();
     const email = $('email').value.trim(), password = mdp.value;
     if (!email || password.length < 6) return msgCo('Entre ton e-mail et un mot de passe de 6 caractères minimum.', 'erreur');
     if (modeInscription && $('prenom-insc').value.trim().length < 2) return msgCo('Entre ton prénom (2 lettres minimum).', 'erreur');
     if (modeInscription && !$('campus-insc').value) return msgCo('Choisis ton campus de l\'ESP.', 'erreur');
+    if (modeInscription && !EMAIL_ESP.test(email)) return msgCo('Le Bon Pote est réservé aux étudiants : inscris-toi avec ton adresse d\'école (@mail-esp.com ou @mail-esd.com).', 'erreur');
     if (modeInscription && !$('consent').checked) return msgCo('Coche la case pour accepter la politique de confidentialité.', 'erreur');
     const b = $('btn-entrer'); b.disabled = true;
     b.innerHTML = '<span>Un instant…</span><span class="fleche"><span class="spin"></span></span>';
@@ -1929,6 +1931,7 @@
     if (res.error) {
       const m = (res.error.message || '').toLowerCase();
       if (/rate limit|too many/.test(m)) return msgCo('Trop de tentatives pour le moment : patiente environ une heure avant de réessayer.', 'erreur');
+      if (/non_esp|database error saving new user/.test(m)) return msgCo('Le Bon Pote est réservé aux étudiants : inscris-toi avec ton adresse d\'école (@mail-esp.com ou @mail-esd.com).', 'erreur');
       if (/already|registered/.test(m)) return msgCo('Cette adresse a déjà un compte : passe sur « Connexion ».', 'erreur');
     }
     if (res.error) return msgCo(modeInscription ? 'Inscription impossible : ' + res.error.message : 'E-mail ou mot de passe incorrect, ou compte pas encore confirmé.', 'erreur');
@@ -1949,7 +1952,7 @@
   async function envoyerLien(e) {
     if (e) e.preventDefault();
     const email = $('oubli-email').value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return msgOubli('Ton e-mail n\'a pas l\'air complet. Exemple : prenom@ecole.fr', 'erreur');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msgOubli('Ton e-mail n\'a pas l\'air complet. Exemple : prenom.nom@mail-esp.com', 'erreur');
     const b = $('btn-oubli'); b.disabled = true; msgOubli('');
     const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
     b.disabled = false;
