@@ -982,8 +982,9 @@
       /* compteurs plus compacts, chiffre et texte sur la même ligne */
       .compteur { flex-wrap: nowrap; gap: 10px; font-size: 1rem; line-height: 1.25; }
       .compteur .n { min-width: 38px; padding: 3px 10px 4px; font-size: 1.35rem; border-radius: 12px; flex: none; }
-      #compteur-contacts { flex-wrap: wrap; row-gap: 8px; }
-      #compteur-contacts .grp { margin-right: 10px; gap: 8px; }
+      #compteur-contacts { flex-wrap: wrap; row-gap: 8px; column-gap: 14px; font-size: .92rem; }
+      #compteur-contacts .grp { margin-right: 0; gap: 7px; }
+      #compteur-contacts .n { min-width: 30px; padding: 2px 8px 3px; font-size: 1.1rem; border-radius: 10px; }
       /* cartes d'annonces : visuel moins haut, place pour le bouton + */
       .annonce .vis { height: 92px; }
       .annonce .vis .sticker { width: 56px; }
@@ -999,6 +1000,8 @@
       .coord-ligne b { white-space: nowrap; }
       .coord-ligne .petit-act { margin-left: auto; }
       .coord-ligne .petit-act + .petit-act { margin-left: 0; }
+      .coord-ligne:not(:has(.petit-act + .petit-act)) { flex-wrap: nowrap; }
+      .coord-ligne:not(:has(.petit-act + .petit-act)) > div { flex: 1 1 0; }
       .coord-ligne .petit-act { padding: 5px 10px; font-size: .78rem; }
       .conv-tete { padding: 12px 14px; gap: 10px; }
       .conv-tete #conv-voir { padding: 0 12px; }
@@ -1048,7 +1051,7 @@
   <header class="hero">
     <div class="conteneur">
       <div class="hero-texte">
-        <p class="surtitre">Le réseau d'entraide des étudiants de <mark>l'ESP</mark></p>
+        <p class="surtitre">Le réseau d'entraide des étudiants <span style="white-space:nowrap">de <mark>l'ESP</mark></span></p>
         <h1 id="titre-hero">Un service rendu, un <span class="surligne">pote</span> gagné.</h1>
         <p class="intro">Propose ce que tu sais faire, trouve qui peut t'aider : photo, montage, coloc, covoit'. Tout se passe entre étudiants de l'ESP, sur ton campus.</p>
         <div class="campus-liste" aria-label="Campus de l'ESP"><span class="cl-titre">Présent sur 7 campus</span><span class="v">Paris</span><span class="v">Lyon</span><span class="v">Bordeaux</span><span class="v">Toulouse</span><span class="v">Nantes</span><span class="v">Lille</span><span class="v">Strasbourg</span></div>
