@@ -962,6 +962,52 @@
       .bienvenue .bv-deco.d2 { display: block; right: 20px; top: 76px; width: 36px; }
       .bv-point.p2 { right: 130px; top: 70px; width: 10px; height: 10px; }
     }
+    /* Aperçu de la présentation dans le bandeau */
+    .bv-bio { margin-top: 16px; max-width: 540px; padding-left: 16px; border-left: 3px solid var(--violet); }
+    .bv-bio p { font-size: 1rem; line-height: 1.5; color: var(--texte2); font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .bv-bio .bb-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--titres); font-weight: 600; font-size: .85rem; color: var(--violet); }
+    .bv-bio .bb-btn svg { width: 14px; height: 14px; }
+    .bv-bio .bb-btn:hover { color: var(--violet-fonce); text-decoration: underline; text-underline-offset: 3px; }
+    .bv-bio.vierge { border-left-color: rgba(111,69,176,.25); }
+    .bv-bio.vierge .bb-btn { margin-top: 0; }
+    @media (max-width: 720px) { .bv-bio p { -webkit-line-clamp: 3; } }
+    /* ===== Finitions mobile (16/12) ===== */
+    .todo { padding-left: 0; margin: 0; }
+    .papier .prix { align-self: flex-start; }
+    body.connecte .cta-hero { display: none; }
+    @media (max-width: 720px) {
+      /* niveau : badge au-dessus, barre pleine largeur */
+      .bv-niveau { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .bv-niveau .niv-barre { width: 100%; }
+      /* compteurs plus compacts, chiffre et texte sur la même ligne */
+      .compteur { flex-wrap: nowrap; gap: 10px; font-size: 1rem; line-height: 1.25; }
+      .compteur .n { min-width: 38px; padding: 3px 10px 4px; font-size: 1.35rem; border-radius: 12px; flex: none; }
+      #compteur-contacts { flex-wrap: wrap; row-gap: 8px; }
+      #compteur-contacts .grp { margin-right: 10px; gap: 8px; }
+      /* cartes d'annonces : visuel moins haut, place pour le bouton + */
+      .annonce .vis { height: 92px; }
+      .annonce .vis .sticker { width: 56px; }
+      .annonces { padding-bottom: 70px; }
+      /* filtres : campus sur toute la largeur */
+      .barre-filtres .selecteur:first-of-type { flex-basis: 100%; }
+      /* conversation ouverte : on masque le titre, la zone d'écriture reste visible au-dessus de la barre */
+      #contacts:has(.inbox.fil-ouvert) .titre-page, #contacts:has(.inbox.fil-ouvert) .bandeau-dem { display: none; }
+      body:has(.inbox.fil-ouvert)[data-onglet="contacts"] .app-nav .segment { display: none; } /* conversation plein écran, retour avec la flèche */
+      .inbox.fil-ouvert .ecrire { position: sticky; bottom: 12px; z-index: 3; background: var(--blanc); }
+      .coord-ligne { flex-wrap: wrap; gap: 8px; }
+      .coord-ligne > div { flex: 1 1 calc(100% - 50px); }
+      .coord-ligne b { white-space: nowrap; }
+      .coord-ligne .petit-act { margin-left: auto; }
+      .coord-ligne .petit-act + .petit-act { margin-left: 0; }
+      .coord-ligne .petit-act { padding: 5px 10px; font-size: .78rem; }
+      .conv-tete { padding: 12px 14px; gap: 10px; }
+      .conv-tete #conv-voir { padding: 0 12px; }
+      .conv-nom { min-width: 0; }
+      /* collection de stickers : 4 par ligne */
+      .badges { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .badge { padding: 10px 4px; font-size: .7rem; border-radius: 16px; }
+      .badge .sticker { width: 38px; }
+    }
 </style>
 </head>
 <body>
@@ -1069,7 +1115,7 @@
         </form>
         <p class="aide"><svg class="ico"><use href="#i-lock"/></svg>Tes coordonnées ne sont visibles qu'après ton accord.</p>
         <div id="co-connecte">
-          <h2>Content de te revoir !</h2>
+          <h2 id="co-titre">Content de te revoir !</h2>
           <p class="sous">Tu es connecté·e avec <b id="co-email"></b>.</p>
           <div style="margin-top:22px"><button type="button" class="btn plein" onclick="allerEspace()"><span>Aller à mon espace</span> <span class="fleche"><svg><use href="#i-fleche"/></svg></span></button></div>
           <button type="button" class="lien-oubli" id="co-deco" style="margin:8px auto 0">Se déconnecter</button>
@@ -1213,7 +1259,7 @@
       </div>
       <div class="inbox entre" id="inbox">
         <aside class="inbox-liste" aria-label="Conversations">
-          <div class="inbox-tete"><h2>Conversations<span class="compte-titre" id="nb-conv" hidden></span></h2><input id="rech-conv" type="search" placeholder="Rechercher une personne ou une annonce" aria-label="Rechercher une conversation"></div>
+          <div class="inbox-tete"><h2>Conversations<span class="compte-titre" id="nb-conv" hidden></span></h2><input id="rech-conv" type="search" placeholder="Rechercher une personne, une annonce" aria-label="Rechercher une conversation"></div>
           <div id="liste-conv" class="liste-conv"></div>
           <details class="attente" id="bloc-attente" hidden><summary id="titre-attente">En attente de réponse</summary><div id="liste-attente"></div></details>
         </aside>
@@ -1250,6 +1296,7 @@
             <p class="bv-date" id="bv-date"></p>
             <h1 id="bv-titre">Bonjour !</h1>
             <p class="bv-phrase" id="bv-phrase"></p>
+            <div class="bv-bio" id="bv-bio" hidden></div>
             <form class="bv-prenom" id="bv-prenom" hidden>
               <label for="bv-prenom-in" class="sr-only">Ton prénom</label>
               <input id="bv-prenom-in" maxlength="30" placeholder="Ton prénom" autocomplete="given-name">
@@ -1279,7 +1326,7 @@
           <div class="cvp-depot" id="cvp-depot" role="button" tabindex="0" aria-label="Choisir mon CV en PDF">
             <input type="file" id="cv-promo-fichier" accept="application/pdf" hidden>
             <span class="sticker" data-s="livre" data-c="#eef07a"></span>
-            <b>Glisse ton CV ici</b>
+            <b class="cvp-glisse">Glisse ton CV ici</b>
             <span class="cvp-ou">ou</span>
             <span class="btn jaune cvp-btn" id="cvp-btn">Analyser mon CV <span class="fleche"><svg><use href="#i-fleche"/></svg></span></span>
             <small>PDF · 5 Mo maximum</small>
@@ -1823,6 +1870,8 @@
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_CLE_PUBLIQUE);
   const $ = (id) => document.getElementById(id);
   let moi = null;
+  const TACTILE = matchMedia('(hover: none)').matches; /* téléphone : pas de glisser-déposer */
+  if (TACTILE) { const g = document.querySelector('.cvp-glisse'); if (g) g.textContent = 'Ton CV en PDF'; const o = document.querySelector('.cvp-ou'); if (o) o.hidden = true; }
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const STATUTS = { en_attente: 'Demande envoyée', acceptee: 'Acceptée', refusee: 'Refusée' };
   const ETIQ = { en_attente: 'En attente', acceptee: 'Acceptée', refusee: 'Refusée' };
@@ -2456,6 +2505,14 @@
     $('bv-date').textContent = jour.charAt(0).toUpperCase() + jour.slice(1) + (profil.campus ? ' · ESP ' + profil.campus : '');
     $('bv-titre').innerHTML = nom ? `${salut}, <mark>${esc(nom.charAt(0).toUpperCase() + nom.slice(1))}</mark> !` : `${salut} !`;
     $('bv-prenom').hidden = !!nom;
+    $('co-titre').textContent = nom ? 'Content de te revoir, ' + nom.charAt(0).toUpperCase() + nom.slice(1) + ' !' : 'Content de te revoir !';
+    const bb = $('bv-bio'), bio = (profil.bio || '').trim();
+    bb.hidden = !nom;
+    $('bv-phrase').hidden = !!nom; /* la présentation remplace la phrase d'accroche */
+    bb.classList.toggle('vierge', !bio);
+    bb.innerHTML = bio
+      ? `<p>${esc(bio)}</p><button type="button" class="bb-btn" data-pv="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Modifier ma présentation</button>`
+      : `<button type="button" class="bb-btn" data-pv="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajoute une courte présentation</button>`;
     const rot = ['Un petit service aujourd’hui ? Quelqu’un sur ton campus en a peut-être besoin.', 'Ce que tu sais faire fait gagner du temps à quelqu’un d’autre.', 'Un service rendu, c’est un pote de gagné. Qui sera le prochain ?', 'Ton panneau d’affichage est ta vitrine : plus il est garni, plus on te contacte.'];
     const j = Math.floor(Date.now() / 86400000);
     $('bv-phrase').textContent = !nom ? 'Comment on t’appelle ? Ton prénom permet à tes futurs potes de te reconnaître.' : (!mes.length ? 'Ton panneau d’affichage est vide pour l’instant. Qu’est-ce que tu sais faire que les autres cherchent ?' : rot[j % rot.length]);
@@ -2563,7 +2620,7 @@
   const etapeCV = (n) => ['ec1', 'ec2', 'ec3'].forEach((id, i) => { $(id).className = i + 1 === n ? 'actif' : (i + 1 < n ? 'fait' : ''); });
   function reinitCV() {
     brouillonCV = []; $('cv-resultat').hidden = true; $('cv-secours').hidden = true; $('depot').classList.remove('charge');
-    $('nom-cv').textContent = 'Glisse ton CV ici, ou clique pour le choisir'; $('etat-cv').textContent = "PDF, 5 Mo maximum. Ton CV n'est pas conservé."; etapeCV(1);
+    $('nom-cv').textContent = TACTILE ? 'Touche ici pour choisir ton CV' : 'Glisse ton CV ici, ou clique pour le choisir'; $('etat-cv').textContent = "PDF, 5 Mo maximum. Ton CV n'est pas conservé."; etapeCV(1);
   }
   function afficherCV() {
     $('cv-chips').innerHTML = brouillonCV.map((c, i) => `<button type="button" class="chip-cv ${c.on ? 'on' : ''}" data-i="${i}" aria-pressed="${c.on}">${esc(c.nom)}</button>`).join('');
